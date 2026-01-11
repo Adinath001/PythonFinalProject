@@ -225,5 +225,8 @@ def user_profile(request):
     return render(request, 'accounts/user_info.html', {'form': form})
 
 
+from django.shortcuts import redirect
+
 def landing(request):
-    return render(request, 'index.html')
+    # Redirect to the train search page (index.html not present in templates)
+    return redirect('train:search')
