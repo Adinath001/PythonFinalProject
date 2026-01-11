@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="trainGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd6cc" />
+      <stop offset="100%" stop-color="#ff8a7a" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#trainGrad2)"/>
+  
+  <!-- High-Speed 3D Train Icon -->
+  <g transform="translate(280, 200)">
+    <!-- Aerodynamic nose cone -->
+    <path d="M 0 60 L 40 30 L 40 150 Z" fill="#ffffff" opacity="0.98"/>
+    
+    <!-- Main cabin -->
+    <rect x="40" y="30" width="320" height="120" rx="10" fill="#ffffff" opacity="0.97"/>
+    <path d="M 360 30 L 380 15 L 600 15 L 580 30 Z" fill="#f0f0f0"/>
+    
+    <!-- Cabin windows - modern -->
+    <g fill="#87ceeb" opacity="0.75">
+      <rect x="70" y="45" width="55" height="35" rx="4"/>
+      <rect x="135" y="45" width="55" height="35" rx="4"/>
+      <rect x="200" y="45" width="55" height="35" rx="4"/>
+      <rect x="265" y="45" width="55" height="35" rx="4"/>
+    </g>
+    
+    <!-- Door detail -->
+    <rect x="330" y="40" width="20" height="50" fill="#dcdcdc"/>
+    
+    <!-- Rails/connectors -->
+    <line x1="0" y1="160" x2="560" y2="160" stroke="#999" stroke-width="3"/>
+    <line x1="0" y1="170" x2="560" y2="170" stroke="#999" stroke-width="3"/>
+    
+    <!-- Wheels - 3D concentric -->
+    <g>
+      <circle cx="120" cy="180" r="24" fill="#222"/>
+      <circle cx="120" cy="180" r="19" fill="#444"/>
+      <circle cx="120" cy="180" r="14" fill="#222"/>
+      
+      <circle cx="250" cy="180" r="24" fill="#222"/>
+      <circle cx="250" cy="180" r="19" fill="#444"/>
+      <circle cx="250" cy="180" r="14" fill="#222"/>
+      
+      <circle cx="420" cy="180" r="24" fill="#222"/>
+      <circle cx="420" cy="180" r="19" fill="#444"/>
+      <circle cx="420" cy="180" r="14" fill="#222"/>
+    </g>
+  </g>
+  
+  <text x="920" y="500" font-family="Poppins, Arial" font-size="30" fill="rgba(0,0,0,0.3)" font-weight="700">HIGH SPEED</text>
+  <text x="920" y="540" font-family="Poppins, Arial" font-size="16" fill="rgba(0,0,0,0.25)">Modern Journey</text>
+</svg>

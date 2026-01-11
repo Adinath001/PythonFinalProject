@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div style="
+  background: linear-gradient(180deg, rgba(30,58,138,0.2) 0%, rgba(251,191,36,0.15) 100%),
+              url('{% static "images/bg-accent.svg" %}') no-repeat 0 0 / contain;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+">
+<div
+  style="
+    margin-bottom: 3rem;
+    background: linear-gradient(
+      135deg,
+      rgba(30, 58, 138, 0.15) 0%,
+      rgba(30, 58, 138, 0.08) 100%
+    );
+    padding: 2rem;
+    border-radius: 12px;
+    border-left: 5px solid #1e40af;
+    backdrop-filter: blur(10px);
+  ">
+  <h2
+    style="
+      font-weight: 800;
+      color: #1e40af;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 2.8rem;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(30, 58, 138, 0.3);
+      letter-spacing: -0.5px;
+    ">
+    <i class="fas fa-train" style="font-size: 3rem"></i> Available Trains
+  </h2>
+  <p
+    style="
+      color: #333;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0.8rem 0 0 0;
+    ">
+    <i
+      class="fas fa-check-circle"
+      style="color: #1e40af; margin-right: 0.5rem"></i>
+    Found
+    <span style="color: #1e40af; font-weight: 700">{{ trains|length }}</span>
+    train{{ trains|length|pluralize }} matching your search
+  </p>
+</div>
+
+{% if trains %}
+<div class="row g-4">
+  {% for train in trains %}
+  <div class="col-lg-6 col-xl-4">
+    <div
+      class="card"
+      style="
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: var(--transition);
+        box-shadow: var(--card-shadow);
+        height: 100%;
+      ">
+      <!-- Train Image -->
+      <div
+        style="
+          height: 220px;
+          overflow: hidden;
+          position: relative;
+          background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        ">
+        {% if train.image %}
+        <img
+          src="{{ train.image.url }}"
+          class="w-100 h-100 train-img"
+          alt="{{ train.name }}"
+          style="object-fit: cover" />
+        {% else %}
+        <!-- 3D Train Icons - Professional Design -->
+        {% if forloop.counter0|divisibleby:3 == 0 %}
+        <img
+          src="{% static 'images/train1.svg' %}"
+          class="w-100 h-100 train-img"
+          alt="3D Train Icon"
+          style="object-fit: cover"
+          onerror="showTrainFallback(this)" />
+        {% elif forloop.counter0|add:'1'|divisibleby:3 == 0 %}
+        <img
+          src="{% static 'images/train2.svg' %}"
+          class="w-100 h-100 train-img"
+          alt="3D Train Icon"
+          style="object-fit: cover"
+          onerror="showTrainFallback(this)" />
+        {% else %}
+        <img
+          src="{% static 'images/train3.svg' %}"
+          class="w-100 h-100 train-img"
+          alt="3D Train Icon"
+          style="object-fit: cover"
+          onerror="showTrainFallback(this)" />
+        {% endif %} {% endif %}
+        <div
+          style="
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+              180deg,
+              transparent 0%,
+              rgba(0, 0, 0, 0.2) 100%
+            );
+            pointer-events: none;
+          "></div>
+      </div>
+
+      <!-- Train Details -->
+      <div class="card-body" style="padding: 1.5rem">
+        <!-- Train Number & Name -->
+        <div
+          style="
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+          ">
+          <div>
+            <div
+              style="
+                background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+                color: #fff;
+                padding: 0.4rem 0.8rem;
+                border-radius: 6px;
+                font-weight: 700;
+                font-size: 0.9rem;
+              ">
+              {{ train.number }}
+            </div>
+          </div>
+          <div style="flex: 1">
+            <h5 style="margin: 0 0 0.3rem 0; color: #333; font-weight: 700">
+              {{ train.name }}
+            </h5>
+            <p style="margin: 0; font-size: 0.85rem; color: #999">
+              {{ train.route.source }} → {{ train.route.destination }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Route Info -->
+        <div
+          style="
+            background: #f5f7fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+          ">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 0.8rem;
+            ">
+            <div style="text-align: center; flex: 1">
+              <div
+                style="
+                  font-weight: 700;
+                  color: var(--primary-color);
+                  font-size: 1.2rem;
+                ">
+                {{ train.route.source }}
+              </div>
+              <small style="color: #999">Source</small>
+            </div>
+            <div style="flex: 1; text-align: center">
+              <i
+                class="fas fa-arrow-right"
+                style="color: var(--primary-color); font-size: 1.3rem"></i>
+              <small style="display: block; color: #999; margin-top: 0.3rem"
+                >{{ train.route.travel_time|default:"N/A" }}</small
+              >
+            </div>
+            <div style="text-align: center; flex: 1">
+              <div
+                style="
+                  font-weight: 700;
+                  color: var(--primary-color);
+                  font-size: 1.2rem;
+                ">
+                {{ train.route.destination }}
+              </div>
+              <small style="color: #999">Destination</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classes Available -->
+        <div style="margin-bottom: 1rem">
+          <small style="color: #999; font-weight: 600"
+            >Classes Available:</small
+          >
+          <div
+            style="
+              display: flex;
+              gap: 0.5rem;
+              flex-wrap: wrap;
+              margin-top: 0.5rem;
+            ">
+            {% for coach in train.coaches.all|dictsort:"class_type" %}
+            <span
+              style="
+                background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+                color: #fff;
+                padding: 0.3rem 0.8rem;
+                border-radius: 20px;
+                font-size: 0.85rem;
+                font-weight: 600;
+              ">
+              {{ coach.class_type }}
+            </span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Booking Button -->
+        <a
+          href="{% url 'train:seat_selection' train.id %}"
+          class="btn btn-primary"
+          style="
+            width: 100%;
+            padding: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          ">
+          <i class="fas fa-chair"></i> Select Seats
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% else %}
+<!-- No Results Message -->
+<div style="text-align: center; padding: 4rem 2rem">
+  <div
+    style="
+      background: #fff;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: var(--card-shadow);
+    ">
+    <i
+      class="fas fa-search"
+      style="
+        font-size: 4rem;
+        color: #ddd;
+        margin-bottom: 1rem;
+        display: block;
+      "></i>
+    <h4 style="color: #333; font-weight: 700; margin-bottom: 0.5rem">
+      No Trains Found
+    </h4>
+    <p style="color: #999; margin-bottom: 2rem">
+      We couldn't find any trains matching your search criteria. Please try
+      different dates or routes.
+    </p>
+    <a href="{% url 'train:search' %}" class="btn btn-primary">
+      <i class="fas fa-arrow-left"></i> Back to Search
+    </a>
+  </div>
+</div>
+{% endif %}
+
+<script>
+  // Train image fallback handler - shows gradient with train icon if SVG fails
+  function showTrainFallback(imgElement) {
+    const parent = imgElement.parentElement;
+    imgElement.style.display = "none";
+
+    const fallbackDiv = document.createElement("div");
+    fallbackDiv.style.cssText = `
+      display: flex;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    `;
+    fallbackDiv.innerHTML = `
+      <i class="fas fa-train" style="font-size: 5rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 0.5rem;"></i>
+      <div style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px;">Indian Railway</div>
+    `;
+    parent.appendChild(fallbackDiv);
+  }
+</script>
+</div>
+{% endblock %}

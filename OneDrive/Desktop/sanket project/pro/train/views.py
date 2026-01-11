@@ -3,8 +3,8 @@ from django.urls import reverse
 from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
-from .models import Train, Coach, Seat, Fare, TrainBooking as Booking, Passenger, Route
-from .forms import TrainSearchForm, PassengerFormSet, UserProfileForm
+from .models import Train, Coach, Seat, Fare, Booking, Passenger, Route
+from .forms import TrainSearchForm, PassengerFormSet
 from django.db import transaction
 from django.template.loader import render_to_string
 from xhtml2pdf import pisa
@@ -15,9 +15,12 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import HttpResponseRedirect
 from django.conf import settings
 import razorpay
+from .forms import UserProfileForm
+from .models import UserProfile
 
 
 def api_create_order(request):
+    """Create Razorpay order for payment (placeholder for integration)."""
     if request.method != 'POST':
         return JsonResponse({'ok': False, 'message': 'POST required'})
     if not request.user.is_authenticated:
@@ -29,20 +32,20 @@ def api_create_order(request):
         if not amount or not booking_id:
             return JsonResponse({'ok': False, 'message': 'Missing amount or booking_id'})
         booking = Booking.objects.get(pk=booking_id, user=request.user)
-        client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
+        # Initialize Razorpay client
+        client = razorpay.Client(auth=(settings.RAZORPAY_KEY, settings.RAZORPAY_SECRET))
         order_data = {
-            'amount': int(amount * 100),
+            'amount': int(amount * 100),  # paise
             'currency': 'INR',
             'receipt': booking.pnr,
             'notes': {'booking_id': booking.id}
         }
         order = client.order.create(data=order_data)
-        return JsonResponse({'ok': True, 'order_id': order['id'], 'key': settings.RAZORPAY_KEY_ID})
+        return JsonResponse({'ok': True, 'order_id': order['id'], 'key': settings.RAZORPAY_KEY})
     except Booking.DoesNotExist:
         return JsonResponse({'ok': False, 'message': 'Booking not found'})
     except Exception as e:
         return JsonResponse({'ok': False, 'message': str(e)})
-
 
 def search_trains(request):
     form = TrainSearchForm(request.GET or None)
@@ -75,11 +78,13 @@ def api_seat_layout(request, train_id):
     train = get_object_or_404(Train, pk=train_id)
     coaches = []
     for coach in train.coaches.all():
+        # Get fare for this coach's class
         try:
             fare = Fare.objects.get(train=train, class_type=coach.class_type)
             price = float(fare.amount)
         except Fare.DoesNotExist:
             price = 0
+        
         seats = []
         for seat in coach.seats.order_by('row_number'):
             seats.append({
@@ -103,6 +108,7 @@ def api_lock_seat(request):
     action = data.get('action')
     user = request.user
     seat = get_object_or_404(Seat, pk=seat_id)
+    # simple concurrency protection
     if action == 'lock':
         if seat.status in ['B', 'L']:
             return JsonResponse({'ok': False, 'message': 'Seat not available'})
@@ -121,6 +127,7 @@ def api_lock_seat(request):
 @transaction.atomic
 def create_booking(request):
     if request.method == 'POST':
+        # Support both JSON (AJAX) and standard form POST submissions
         seats = []
         passengers = []
         if request.content_type and 'application/json' in request.content_type:
@@ -130,15 +137,18 @@ def create_booking(request):
             seats = payload.get('seats', [])
             passengers = payload.get('passengers', [])
         else:
+            # form POST
             train_id = request.POST.get('train_id')
             travel_date = request.POST.get('travel_date')
             seats = request.POST.getlist('seats')
+            # collect passengers by index matching seats order
             for idx in range(len(seats)):
                 name = request.POST.get(f"passenger_name_{idx}")
                 age = request.POST.get(f"passenger_age_{idx}")
                 gender = request.POST.get(f"passenger_gender_{idx}")
                 passengers.append({'name': name, 'age': age, 'gender': gender})
         train = get_object_or_404(Train, pk=train_id)
+        # calculate fare
         total = 0
         booking = Booking.objects.create(user=request.user, train=train, travel_date=travel_date, total_fare=0)
         for idx, seat_id in enumerate(seats):
@@ -146,7 +156,9 @@ def create_booking(request):
             if seat.status == 'B':
                 transaction.set_rollback(True)
                 return JsonResponse({'ok': False, 'message': 'Seat already booked: ' + seat.seat_number})
+            # mark booked
             seat.book(request.user)
+            # fare lookup
             fare_obj = Fare.objects.filter(train=train, class_type=seat.class_type).first()
             fare = fare_obj.amount if fare_obj else 0
             total += fare
@@ -154,11 +166,11 @@ def create_booking(request):
             Passenger.objects.create(booking=booking, name=p.get('name'), age=p.get('age'), gender=p.get('gender'), seat=seat, fare=fare)
         booking.total_fare = total
         booking.save()
-        pdf_url = reverse('train:ticket_pdf', args=[booking.id])
-        # If this is an AJAX/JSON call, return JSON for client-side payment flow
+        # Prepare payment URL and respond differently for AJAX vs form posts
+        payment_url = reverse('payments:start_payment', args=[booking.id, 'train'])
         if request.content_type and 'application/json' in request.content_type:
-            return JsonResponse({'ok': True, 'booking_id': booking.id, 'pnr': booking.pnr, 'pdf_url': pdf_url})
-        # Otherwise, redirect to payments start endpoint for train bookings
+            return JsonResponse({'ok': True, 'booking_id': booking.id, 'pnr': booking.pnr, 'payment_url': payment_url})
+        # Standard form POST -> redirect to payments flow
         return redirect('payments:start_payment', booking_id=booking.id, booking_type='train')
     return JsonResponse({'ok': False, 'message': 'Invalid'})
 
@@ -177,13 +189,14 @@ def ticket_pdf(request, booking_id):
 
 @login_required
 def booking_history(request):
-    bookings = request.user.train_bookings.all().order_by('-created_at')
+    bookings = request.user.bookings.all().order_by('-created_at')
     return render(request, 'booking/booking_history.html', {'bookings': bookings})
 
 
 @login_required
 def cancel_booking(request, booking_id):
     booking = get_object_or_404(Booking, pk=booking_id, user=request.user)
+    # release seats
     for p in booking.passengers.all():
         seat = p.seat
         seat.release_lock()
@@ -208,6 +221,7 @@ def register_view(request):
 
 @login_required
 def user_profile(request):
+    """Collect or update user's contact and ID information used for ticketing."""
     try:
         profile = request.user.profile
     except UserProfile.DoesNotExist:
@@ -219,14 +233,13 @@ def user_profile(request):
             up = form.save(commit=False)
             up.user = request.user
             up.save()
+            # After saving profile, redirect to booking history or next step
             return redirect('train:booking_history')
     else:
         form = UserProfileForm(instance=profile)
     return render(request, 'accounts/user_info.html', {'form': form})
 
 
-from django.shortcuts import redirect
-
 def landing(request):
-    # Redirect to the train search page (index.html not present in templates)
-    return redirect('train:search')
+    """Landing / Home page with hero CTA to search trains."""
+    return render(request, 'index.html')

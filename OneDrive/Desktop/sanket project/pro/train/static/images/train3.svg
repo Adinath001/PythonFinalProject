@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="trainGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe6df" />
+      <stop offset="100%" stop-color="#ffb4a5" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#trainGrad3)"/>
+  
+  <!-- Luxury 3D Train Logo -->
+  <g transform="translate(320, 170)">
+    <!-- Gold accent line -->
+    <line x1="0" y1="35" x2="500" y2="35" stroke="#ffd700" stroke-width="2" opacity="0.7"/>
+    
+    <!-- Premium cabin -->
+    <rect x="0" y="40" width="450" height="110" rx="12" fill="#ffffff" opacity="0.99"/>
+    <path d="M 450 40 L 470 20 L 510 20 L 490 40 Z" fill="#f8f8f8"/>
+    
+    <!-- Luxury dome windows -->
+    <g fill="#87ceeb" opacity="0.7">
+      <ellipse cx="60" cy="65" rx="28" ry="32" rx="6"/>
+      <ellipse cx="140" cy="65" rx="28" ry="32"/>
+      <ellipse cx="220" cy="65" rx="28" ry="32"/>
+      <ellipse cx="300" cy="65" rx="28" ry="32"/>
+      <ellipse cx="380" cy="65" rx="28" ry="32"/>
+    </g>
+    
+    <!-- Door handles (luxury detail) -->
+    <g fill="#ffd700" opacity="0.6">
+      <rect x="430" y="55" width="4" height="25" rx="2"/>
+      <rect x="435" y="60" width="8" height="15" rx="2"/>
+    </g>
+    
+    <!-- Connection link -->
+    <rect x="460" y="85" width="30" height="20" fill="#e0e0e0" rx="4"/>
+    
+    <!-- Premium wheels with rims -->
+    <g>
+      <circle cx="90" cy="170" r="26" fill="#1a1a1a"/>
+      <circle cx="90" cy="170" r="21" fill="#333"/>
+      <circle cx="90" cy="170" r="15" fill="#555"/>
+      <circle cx="90" cy="170" r="10" fill="#ffd700" opacity="0.8"/>
+      
+      <circle cx="240" cy="170" r="26" fill="#1a1a1a"/>
+      <circle cx="240" cy="170" r="21" fill="#333"/>
+      <circle cx="240" cy="170" r="15" fill="#555"/>
+      <circle cx="240" cy="170" r="10" fill="#ffd700" opacity="0.8"/>
+      
+      <circle cx="400" cy="170" r="26" fill="#1a1a1a"/>
+      <circle cx="400" cy="170" r="21" fill="#333"/>
+      <circle cx="400" cy="170" r="15" fill="#555"/>
+      <circle cx="400" cy="170" r="10" fill="#ffd700" opacity="0.8"/>
+    </g>
+  </g>
+  
+  <text x="900" y="500" font-family="Poppins, Arial" font-size="32" fill="rgba(0,0,0,0.25)" font-weight="700">LUXURY RAIL</text>
+  <text x="900" y="540" font-family="Poppins, Arial" font-size="16" fill="rgba(0,0,0,0.2)">Premium Experience</text>
+</svg>
