@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">Payment</h2>
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-lg border-0">
+      <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Payment Details</h5>
+        <span class="badge bg-light text-primary">Secure • Dummy Mode</span>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <p><strong>Booking ID:</strong> {{ booking.id }}</p>
+          <p><strong>Bus:</strong> {{ booking.trip.bus.name }} ({{ booking.trip.bus.number }})</p>
+          <p><strong>Route:</strong> {{ booking.trip.bus.route }}</p>
+          <p><strong>Date:</strong> {{ booking.trip.journey_date }}</p>
+          <p><strong>Seats:</strong> {{ booking.seat_numbers }}</p>
+          <p class="fs-5">
+            <strong>Total Amount:</strong> <span class="text-success">₹{{ booking.total_amount }}</span>
+          </p>
+        </div>
+
+        <hr>
+
+        <div class="alert alert-info small">
+          This is a <strong>dummy payment</strong> page. No real money will be charged.
+          Click <strong>Pay Now</strong> to simulate a successful payment.
+        </div>
+
+        <form method="post" class="payment-form">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+            <select class="form-select" disabled>
+              <option selected>UPI (Dummy)</option>
+              <option>Credit/Debit Card (Dummy)</option>
+              <option>Net Banking (Dummy)</option>
+            </select>
+            <div class="form-text">Methods are for display only in this simulation.</div>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 btn-lg">
+            Pay Now (Dummy)
+          </button>
+        </form>
+      </div>
+      <div class="card-footer text-muted small d-flex justify-content-between">
+        <span>Booking for: {{ booking.user.username }}</span>
+        <a href="{% url 'booking_history' %}" class="text-decoration-none">View my bookings</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Boarding Pass</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#eee;
+}
+
+.ticket{
+    width:100%;
+    border:2px solid #d10000;
+    background:#fff;
+}
+
+/* HEADER */
+.header{
+    background:#d10000;
+    color:#fff;
+    padding:12px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* TABLE LAYOUT */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td{
+    vertical-align:top;
+    padding:10px;
+}
+
+/* BARCODE */
+.barcode{
+    width:12%;
+    border-right:1px dashed #999;
+}
+
+.bar{
+    height:8px;
+    background:#777;
+    margin:4px 0;
+}
+
+/* MAIN */
+.main{
+    width:58%;
+}
+
+.label{
+    font-size:11px;
+    color:#777;
+}
+
+.value{
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+/* STUB */
+.stub{
+    width:30%;
+    border-left:1px dashed #999;
+}
+
+/* ROUTE */
+.route{
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* FOOTER */
+.footer{
+    height:8px;
+    background:#d10000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ticket">
+
+    <!-- HEADER -->
+    <div class="header">
+        ✈ {{ airline }} &nbsp; | &nbsp; BOARDING PASS · ECONOMY
+    </div>
+
+    <!-- BODY -->
+    <table>
+        <tr>
+
+            <!-- BARCODE -->
+            <td class="barcode">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div>
+            </td>
+
+            <!-- MAIN DETAILS -->
+            <td class="main">
+                <div class="label">Passenger</div>
+                <div class="value">{{ passenger }}</div>
+
+                <div class="label">Date</div>
+                <div class="value">{{ date }}</div>
+
+                <div class="label">From</div>
+                <div class="value">{{ from_city }}</div>
+
+                <div class="label">To</div>
+                <div class="value">{{ to_city }}</div>
+
+                <div class="label">Duration</div>
+                <div class="value">{{ duration }}</div>
+
+                <div class="label">Price</div>
+                <div class="value">₹ {{ price }}</div>
+
+                <div class="route">
+                    {{ from_city }} ✈ {{ to_city }}
+                </div>
+            </td>
+
+            <!-- STUB -->
+            <td class="stub">
+                <div class="label">Passenger</div>
+                <div class="value">{{ passenger }}</div>
+
+                <div class="label">From</div>
+                <div class="value">{{ from_city }}</div>
+
+                <div class="label">To</div>
+                <div class="value">{{ to_city }}</div>
+
+                <div class="label">Date</div>
+                <div class="value">{{ date }}</div>
+            </td>
+
+        </tr>
+    </table>
+
+    <div class="footer"></div>
+</div>
+
+</body>
+</html>

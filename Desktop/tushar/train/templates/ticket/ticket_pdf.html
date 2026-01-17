@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: DejaVu Sans, Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .header {
+        text-align: center;
+        border-bottom: 3px solid #0066cc;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+      }
+      .header h1 {
+        margin: 0;
+        color: #0066cc;
+      }
+      .pnr-section {
+        background: #f0f0f0;
+        padding: 15px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        border: 2px solid #0066cc;
+      }
+      .section {
+        margin-bottom: 20px;
+      }
+      .section h3 {
+        background: #0066cc;
+        color: white;
+        padding: 10px;
+        margin: 0 0 10px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th {
+        background: #e0e0e0;
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+        font-weight: bold;
+      }
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+      .total {
+        font-size: 16px;
+        font-weight: bold;
+        text-align: right;
+        margin-top: 10px;
+      }
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 30px;
+        border-top: 1px solid #ccc;
+        padding-top: 10px;
+        color: #666;
+      }
+      .highlight {
+        background: #fffacd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>RAILWAY TICKET BOOKING</h1>
+        <p style="margin: 5px 0">Booking Confirmation</p>
+      </div>
+
+      <div class="pnr-section">
+        PNR: <span style="font-size: 24px">{{ booking.pnr }}</span>
+      </div>
+
+      <div class="section">
+        <h3>Train Details</h3>
+        <table>
+          <tr>
+            <td><strong>Train Number</strong></td>
+            <td>{{ booking.train.number }}</td>
+          </tr>
+          <tr>
+            <td><strong>Train Name</strong></td>
+            <td>{{ booking.train.name }}</td>
+          </tr>
+          <tr>
+            <td><strong>Route</strong></td>
+            <td>
+              {{ booking.train.route.source }} → {{
+              booking.train.route.destination }}
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Journey Date</strong></td>
+            <td>{{ booking.travel_date }}</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Booking Date</strong></td>
+            <td>{{ booking.created_at|date:"d M Y, H:i" }}</td>
+          </tr>
+          <tr>
+            <td><strong>Status</strong></td>
+            <td>{{ booking.status }}</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="section">
+        <h3>Passenger Details</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Coach/Seat</th>
+              <th>Berth Type</th>
+              <th>Fare</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in booking.passengers.all %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ p.name }}</td>
+              <td>{{ p.age }}</td>
+              <td>{{ p.gender }}</td>
+              <td class="highlight">
+                <strong
+                  >{{ p.seat.coach.coach_number }}/{{ p.seat.seat_number
+                  }}</strong
+                >
+              </td>
+              <td>{{ p.seat.get_berth_type_display }}</td>
+              <td>₹{{ p.fare }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h3>Fare Summary</h3>
+        <table>
+          <tr>
+            <td style="text-align: right"><strong>Total Passengers</strong></td>
+            <td style="text-align: right">{{ booking.passengers.count }}</td>
+          </tr>
+          <tr>
+            <td style="text-align: right"><strong>Subtotal</strong></td>
+            <td style="text-align: right">₹{{ booking.total_fare }}</td>
+          </tr>
+          <tr class="highlight">
+            <td style="text-align: right"><strong>Grand Total</strong></td>
+            <td style="text-align: right; font-size: 16px">
+              <strong>₹{{ booking.total_fare }}</strong>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="footer">
+        <p>
+          This is a digital ticket. Please carry a valid ID and present this
+          ticket at the boarding point.
+        </p>
+        <p>For assistance, contact support@railwayticketbooking.com</p>
+        <p style="margin-top: 20px">
+          Generated on {{ now|date:"d M Y, H:i:s" }}
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

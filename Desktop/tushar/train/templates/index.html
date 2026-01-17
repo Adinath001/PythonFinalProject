@@ -1,0 +1,291 @@
+{% extends 'base.html' %} {% block content %}
+<!-- Hero Section -->
+<div class="hero" style="margin-bottom: 5rem; margin-top: -2rem">
+  <div
+    class="container"
+    style="text-align: center; z-index: 10; position: relative">
+    <h1
+      style="
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      ">
+      <i class="fas fa-train"></i> Book Your Train Tickets
+    </h1>
+    <p
+      style="
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      ">
+      Experience the fastest and most intuitive IRCTC-style train ticket booking
+      platform with interactive seat selection.
+    </p>
+    <a href="{% url 'booking:search' %}" class="hero-btn">
+      <i class="fas fa-magnifying-glass"></i> Search Trains Now
+    </a>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div style="margin-bottom: 5rem">
+  <h2
+    style="
+      text-align: center;
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      font-size: 3rem;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      letter-spacing: -0.5px;
+    ">
+    Why Choose Us?
+  </h2>
+  <div class="row g-4">
+    <!-- Feature 1 -->
+    <div class="col-lg-4 col-md-6">
+      <div
+        class="feature-card"
+        style="border-top: 4px solid var(--primary-color)">
+        <i class="fas fa-chair" style="font-size: 3.5rem"></i>
+        <h5 style="margin: 1.5rem 0 0.8rem 0; font-weight: 700; color: #333">
+          Interactive Seat Selection
+        </h5>
+        <p style="color: #666; font-size: 0.95rem; margin: 0">
+          Visually select seats coach-wise with IRCTC-style layout. See
+          real-time availability with color-coded seats (Green: Available, Blue:
+          Selected, Red: Booked, Yellow: Locked).
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="col-lg-4 col-md-6">
+      <div class="feature-card" style="border-top: 4px solid #4caf50">
+        <i class="fas fa-lock" style="font-size: 3.5rem; color: #4caf50"></i>
+        <h5 style="margin: 1.5rem 0 0.8rem 0; font-weight: 700; color: #333">
+          Secure & Reliable
+        </h5>
+        <p style="color: #666; font-size: 0.95rem; margin: 0">
+          SSL-encrypted transactions with Razorpay integration. Seat locking
+          mechanism prevents double-booking and ensures data security.
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="col-lg-4 col-md-6">
+      <div class="feature-card" style="border-top: 4px solid #0dcaf0">
+        <i
+          class="fas fa-file-pdf"
+          style="font-size: 3.5rem; color: #0dcaf0"></i>
+        <h5 style="margin: 1.5rem 0 0.8rem 0; font-weight: 700; color: #333">
+          Instant Digital Tickets
+        </h5>
+        <p style="color: #666; font-size: 0.95rem; margin: 0">
+          Get professional PDF tickets instantly with auto-generated PNR
+          numbers. Easy to download and share - no printing required.
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 4 -->
+    <div class="col-lg-4 col-md-6">
+      <div class="feature-card" style="border-top: 4px solid #ffc107">
+        <i class="fas fa-clock" style="font-size: 3.5rem; color: #ffc107"></i>
+        <h5 style="margin: 1.5rem 0 0.8rem 0; font-weight: 700; color: #333">
+          Real-Time Updates
+        </h5>
+        <p style="color: #666; font-size: 0.95rem; margin: 0">
+          Auto-refreshing seat availability with 10-second polling. Stay
+          informed about seat changes and lock expirations in real-time.
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 5 -->
+    <div class="col-lg-4 col-md-6">
+      <div class="feature-card" style="border-top: 4px solid #dc3545">
+        <i class="fas fa-headset" style="font-size: 3.5rem; color: #dc3545"></i>
+        <h5 style="margin: 1.5rem 0 0.8rem 0; font-weight: 700; color: #333">
+          24/7 Support
+        </h5>
+        <p style="color: #666; font-size: 0.95rem; margin: 0">
+          Email and SMS notifications for all bookings. Dedicated support team
+          ready to help with any queries or issues.
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 6 -->
+    <div class="col-lg-4 col-md-6">
+      <div class="feature-card" style="border-top: 4px solid #198754">
+        <i
+          class="fas fa-mobile-alt"
+          style="font-size: 3.5rem; color: #198754"></i>
+        <h5 style="margin: 1.5rem 0 0.8rem 0; font-weight: 700; color: #333">
+          Mobile Responsive
+        </h5>
+        <p style="color: #666; font-size: 0.95rem; margin: 0">
+          Fully responsive design works seamlessly on mobile, tablet, and
+          desktop. Book anytime, anywhere with full functionality.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- How It Works Section -->
+<div
+  style="
+    background: #fff;
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    margin-bottom: 5rem;
+    box-shadow: var(--card-shadow);
+  ">
+  <h2
+    style="
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      color: #333;
+      font-size: 2.5rem;
+    ">
+    How It Works
+  </h2>
+  <div class="row g-4">
+    <!-- Step 1 -->
+    <div class="col-md-3">
+      <div style="text-align: center">
+        <div
+          style="
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+          ">
+          1
+        </div>
+        <h5 style="font-weight: 700; margin-bottom: 1rem; color: #333">
+          Search
+        </h5>
+        <p style="color: #666; font-size: 0.9rem">
+          Enter source, destination, and date to find available trains.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="col-md-3">
+      <div style="text-align: center">
+        <div
+          style="
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+          ">
+          2
+        </div>
+        <h5 style="font-weight: 700; margin-bottom: 1rem; color: #333">
+          Select
+        </h5>
+        <p style="color: #666; font-size: 0.9rem">
+          Choose your preferred class and seats from IRCTC-style layout.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="col-md-3">
+      <div style="text-align: center">
+        <div
+          style="
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0dcaf0 0%, #0bb5d7 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+          ">
+          3
+        </div>
+        <h5 style="font-weight: 700; margin-bottom: 1rem; color: #333">Book</h5>
+        <p style="color: #666; font-size: 0.9rem">
+          Enter passenger details and complete your secure booking.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="col-md-3">
+      <div style="text-align: center">
+        <div
+          style="
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+          ">
+          4
+        </div>
+        <h5 style="font-weight: 700; margin-bottom: 1rem; color: #333">
+          Download
+        </h5>
+        <p style="color: #666; font-size: 0.9rem">
+          Get your digital ticket with PNR instantly via email.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA Section -->
+<div
+  style="
+    background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+    padding: 4rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 3rem;
+  ">
+  <h2 style="font-weight: 700; margin-bottom: 1rem; font-size: 2.2rem">
+    Ready to Book Your Journey?
+  </h2>
+  <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9">
+    Start your hassle-free train booking experience today!
+  </p>
+  <a href="{% url 'booking:search' %}" class="hero-btn">
+    <i class="fas fa-ticket-alt"></i> Book Now
+  </a>
+</div>
+{% endblock %}

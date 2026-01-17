@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Railway Ticket Booking - Indian Railways</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Google Fonts: Poppins + Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link href="/static/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container-fluid" style="padding: 0.5rem 2rem">
+        <a
+          class="navbar-brand"
+          href="/"
+          style="font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px">
+          <i class="fas fa-train" style="margin-right: 0.5rem"></i
+          >RailwayTicketBooking
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'booking:search' %}">
+                <i class="fas fa-magnifying-glass"></i> Search Trains
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'booking:booking_history' %}">
+                <i class="fas fa-history"></i> My Bookings
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'booking:user_profile' %}">
+                <i class="fas fa-user-circle"></i> My Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/accounts/logout/">
+                <i class="fas fa-sign-out-alt"></i> Logout
+              </a>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'booking:search' %}">
+                <i class="fas fa-magnifying-glass"></i> Search
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/accounts/login/">
+                <i class="fas fa-sign-in-alt"></i> Login
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'booking:register' %}">
+                <i class="fas fa-user-plus"></i> Register
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding: 2rem 0">
+      <div class="container">{% block content %}{% endblock %}</div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      style="
+        background: linear-gradient(90deg, #fbfdff 0%, #f7fafc 100%);
+        color: #333;
+        padding: 2.5rem 0 1rem;
+        margin-top: 4rem;
+        border-top: 1px solid rgba(42, 132, 210, 0.08);
+      ">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h5
+              style="
+                color: var(--primary-color);
+                font-weight: 700;
+                margin-bottom: 1rem;
+              ">
+              <i class="fas fa-train"></i> RailwayTicketBooking
+            </h5>
+            <p style="font-size: 0.9rem; color: #ccc">
+              Your trusted partner for seamless train ticket bookings across
+              Indian Railways.
+            </p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h6
+              style="
+                color: var(--primary-color);
+                font-weight: 700;
+                margin-bottom: 1rem;
+              ">
+              Quick Links
+            </h6>
+            <ul style="list-style: none; padding: 0; margin: 0">
+              <li>
+                <a
+                  href="/"
+                  style="
+                    color: #aaa;
+                    text-decoration: none;
+                    transition: var(--transition);
+                  "
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="{% url 'booking:search' %}"
+                  style="
+                    color: #aaa;
+                    text-decoration: none;
+                    transition: var(--transition);
+                  "
+                  >Search Trains</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  style="
+                    color: #aaa;
+                    text-decoration: none;
+                    transition: var(--transition);
+                  "
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  style="
+                    color: #aaa;
+                    text-decoration: none;
+                    transition: var(--transition);
+                  "
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h6
+              style="
+                color: var(--primary-color);
+                font-weight: 700;
+                margin-bottom: 1rem;
+              ">
+              Contact Info
+            </h6>
+            <p style="font-size: 0.9rem; color: #ccc; margin: 0">
+              <i class="fas fa-phone"></i> +91 8888 999 999<br />
+              <i class="fas fa-envelope"></i> support@railwaybooking.com
+            </p>
+          </div>
+        </div>
+        <hr style="border-top: 1px solid #444; margin: 2rem 0" />
+        <div style="text-align: center; padding-top: 1rem">
+          <p style="color: #999; margin: 0; font-size: 0.9rem">
+            &copy; {{ timezone.now.year }} RailwayTicketBooking. All Rights
+            Reserved. | IRCTC Style Demo
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/seat.js"></script>
+  </body>
+</html>

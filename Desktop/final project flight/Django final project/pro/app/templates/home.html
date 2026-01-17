@@ -1,0 +1,236 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Portal Home</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<!-- ====== HEADER ====== -->
+<nav class="navbar navbar-expand-lg bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <img src="https://www.yatra.com/react-home/_next/static/media/logo.04fb10f6.svg" alt="Logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'feedback' %}">Feedback</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'flight_list' %}">Flights</a></li>
+        {% endif %}
+      </ul>
+
+      <div class="d-flex">
+        {% if user.is_authenticated %}
+          <span class="me-3">Hi, {{ user.username }}</span>
+          <a href="{% url 'signout' %}" class="btn btn-dark">Logout</a>
+        {% else %}
+          <a href="{% url 'signin' %}" class="btn btn-dark me-2">Login</a>
+          <a href="{% url 'signup' %}" class="btn btn-outline-dark">Signup</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== DEMO SECTION ====== -->
+<section id="demo" class="container-fluid">
+  <div id="test">
+
+    <a href="{% url 'flight_list' %}" class="btn travel-btn btn-lg rounded-pill">
+      <i class="fa-sharp fa-solid fa-plane-departure me-2"></i> Flight
+    </a>
+
+    <a href="#" class="btn travel-btn btn-lg rounded-pill">
+      <i class="fa-solid fa-hotel me-2"></i> Hotels
+    </a>
+
+    <a href="#" class="btn travel-btn btn-lg rounded-pill">
+      <i class="fa-solid fa-train me-2"></i> Train
+    </a>
+
+    <a href="#" class="btn travel-btn btn-lg rounded-pill">
+      <i class="fa-solid fa-bus me-2"></i> Bus
+    </a>
+
+    <a href="#" class="btn travel-btn btn-lg rounded-pill">
+      <i class="fa-solid fa-taxi me-2"></i> Cab
+    </a>
+
+  </div>
+</section>
+
+<!-- ====== POPULAR FLIGHTS ====== -->
+<section class="container my-5">
+  <div class="section-container">
+    <h2 class="mb-4 fw-bold">Popular Flight Routes</h2>
+    <div class="row g-4">
+
+      <!-- Flight Card 1 -->
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://images.pexels.com/photos/2409953/pexels-photo-2409953.jpeg" class="offer-img" alt="Mumbai Flight">
+          <div class="offer-content">
+            <h6 class="fw-bold">Mumbai Flights</h6>
+            <p>To: Goa • Delhi • Bangalore • Ahmedabad</p>
+            <a href="{% url 'flight_list' %}" class="btn view-btn">View Details →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flight Card 2 -->
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://images.pexels.com/photos/1007431/pexels-photo-1007431.jpeg" class="offer-img" alt="Delhi Flight">
+          <div class="offer-content">
+            <h6 class="fw-bold">Delhi Flights</h6>
+            <p>To: Mumbai • Goa • Bangalore • Pune</p>
+            <a href="{% url 'flight_list' %}" class="btn view-btn">View Details →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flight Card 3 -->
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://images.pexels.com/photos/33620043/pexels-photo-33620043.jpeg" class="offer-img" alt="Kolkata Flight">
+          <div class="offer-content">
+            <h6 class="fw-bold">Kolkata Flights</h6>
+            <p>To: Mumbai • Delhi • Bangalore • Bagdogra</p>
+            <a href="{% url 'flight_list' %}" class="btn view-btn">View Details →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-4">
+      <a href="{% url 'flight_list' %}" class="btn btn-dark btn-lg btn-full">View All Offers →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TOP TRAIN ROUTES ====== -->
+<section class="container my-5">
+  <div class="section-container">
+    <h2 class="mb-4 fw-bold">Top Train Routes</h2>
+    <div class="row g-4">
+
+      <!-- Train Cards -->
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://images.pexels.com/photos/17319808/pexels-photo-17319808.jpeg" class="offer-img" alt="Pune Train">
+          <div class="offer-content">
+            <h6 class="fw-bold">Pune Trains</h6>
+            <p>To: Mumbai • Delhi • Bengaluru • Nagpur</p>
+            <button class="view-btn">View Details →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://media.istockphoto.com/id/1433077139/photo/vidhana-soudha-in-bangalore.jpg?s=612x612&w=0&k=20&c=JREACLHOLpvJ7p4IEuGAs5OB6pP9JZBzMWT4ddf6m3I=" class="offer-img" alt="Bengaluru Train">
+          <div class="offer-content">
+            <h6 class="fw-bold">Bengaluru Trains</h6>
+            <p>To: Mumbai • Chennai • Delhi • Hyderabad</p>
+            <button class="view-btn">View Details →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://media.istockphoto.com/id/2168524178/photo/group-of-people-in-front-of-building.jpg?s=612x612&w=0&k=20&c=zhIMeFy0MdJHZ17bhv3LqvcdRsJ1w_uIQ3i1Nv5s82c=" class="offer-img" alt="Hyderabad Train">
+          <div class="offer-content">
+            <h6 class="fw-bold">Hyderabad Trains</h6>
+            <p>To: Mumbai • Chennai • Pune • Delhi</p>
+            <button class="view-btn">View Details →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-4">
+      <a href="#" class="btn btn-dark btn-lg btn-full">View All Routes →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== RECOMMENDED HOTELS ====== -->
+<section class="container my-5">
+  <div class="section-container">
+    <h2 class="mb-4 fw-bold">Recommended Hotels</h2>
+    <div class="row g-4">
+
+      <!-- Hotel Card 1 -->
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://www.yatra.com/react-home/_next/image?url=https%3A%2F%2Fimgcld.yatra.com%2Fytimages%2Fimage%2Fupload%2Ft_hotel_mobileactualimage%2Fv8863370439%2FHotel%2F00209376%2FPresidential_Suite_room_KVODkI.jpg&w=750&q=75" class="offer-img" alt="Essentia Luxury Resort">
+          <div class="offer-content">
+            <h6 class="fw-bold">Essentia Luxury Resort & Spa Udaipur</h6>
+            <p>SS Hills Main Jhamar, Kotra Road, Adarsh Nagar, Umarda, Rajasthan 313001</p>
+            <button class="view-btn">View Details →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hotel Card 2 -->
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://imgcld.yatra.com/ytimages/image/upload/t_hotel_yatra_details_desktop/v1561378939/Hotel/00000778/202A7032_2XbSi1.jpg" class="offer-img" alt="Chances Resort And Casino">
+          <div class="offer-content">
+            <h6 class="fw-bold">Chances Resort And Casino An Indy Resort</h6>
+            <p>Vainguinim Valley 184-189, Machado's Cove Dona Paula, Goa 403004</p>
+            <button class="view-btn">View Details →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hotel Card 3 -->
+      <div class="col-12 col-md-4">
+        <div class="offer-card">
+          <img src="https://imgcld.yatra.com/ytimages/image/upload/t_hotel_yatra_details_desktop/v1498812672/Hotel/Kolkata/00007485/Facade_rU9vtc.jpg" class="offer-img" alt="Pride Plaza Hotel Kolkata">
+          <div class="offer-content">
+            <h6 class="fw-bold">Pride Plaza Hotel Kolkata</h6>
+            <p>Service Rd, opposite to Novotel, BG Block(Newtown), Action Area I, Newtown, West Bengal 700156</p>
+            <button class="view-btn">View Details →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-4">
+      <a href="#" class="btn btn-dark btn-lg btn-full">View All Hotels →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+{% include 'footer.html' %}
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

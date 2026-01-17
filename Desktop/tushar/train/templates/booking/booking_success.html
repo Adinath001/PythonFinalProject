@@ -1,0 +1,8 @@
+{% extends 'base.html' %} {% block content %}
+<div class="alert alert-success">
+  Booking successful! PNR: {{ booking.pnr }}
+</div>
+<a href="{% url 'booking:ticket_pdf' booking.id %}" class="btn btn-primary"
+  >Download Ticket (PDF)</a
+>
+{% endblock %}

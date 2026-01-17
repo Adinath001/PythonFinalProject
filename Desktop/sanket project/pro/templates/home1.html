@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% comment %} {% extends "base.html" %}
+{% block title %}Home | Bus Ticket Booking{% endblock %}
+{% block content %}
+<div class="row align-items-center">
+  <div class="col-md-6 mb-4">
+    <h1 class="display-5 fw-bold mb-3">Book your bus tickets easily</h1>
+    <p class="lead text-muted">
+      Search AC / Non-AC buses between Pune and Mumbai, choose your seat, and confirm booking with a simple dummy payment.
+    </p>
+    <ul class="list-unstyled">
+      <li>✔ Live seat availability</li>
+      <li>✔ Mobile responsive design</li>
+      <li>✔ Booking history for your account</li>
+    </ul>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-lg border-0">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Search Buses</h5>
+      </div>
+      <div class="card-body">
+        <form method="get" action="{% url 'bus_search' %}">
+          {{ form.non_field_errors }}
+          <div class="mb-3">
+            <label class="form-label">From</label>
+            <input type="text" name="source_city" class="form-control" value="Pune" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">To</label>
+            <input type="text" name="destination_city" class="form-control" value="Mumbai" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Journey Date</label>
+            <input type="date" name="journey_date" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Search Buses</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% endcomment %}
+
+{% comment %} {% block title %}Home | Bus Ticket Booking{% endblock %}
+
+{% block content %}
+<style>
+/* Full screen background */
+.hero-bg {
+    min-height: 100vh;
+    background: 
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://media.istockphoto.com/id/614316294/photo/white-bus-driving-along-the-asphalt-road-at-sunset.jpg?s=612x612&w=0&k=20&c=u8GEy0RJSqL-VQGC2ERacrEo3LXc62O5VPopKTt38Sc=");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+}
+
+/* Improve text readability */
+.hero-bg h1,
+.hero-bg p,
+.hero-bg li {
+    color: #ffffff;
+}
+
+.hero-bg .card {
+    background: rgba(255, 255, 255, 0.95);
+}
+</style>
+
+<div class="hero-bg">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- LEFT CONTENT -->
+      <div class="col-md-6 mb-4">
+        <h1 class="display-5 fw-bold mb-3">
+          Book your bus tickets easily
+        </h1>
+
+        <p class="lead">
+          Search AC / Non-AC buses between Pune and Mumbai, choose your seat, 
+          and confirm booking with a simple dummy payment.
+        </p>
+
+        <ul class="list-unstyled fs-5">
+          <li>✔ Live seat availability</li>
+          <li>✔ Mobile responsive design</li>
+          <li>✔ Booking history for your account</li>
+        </ul>
+      </div>
+
+      <!-- RIGHT SEARCH CARD -->
+      <div class="col-md-6">
+        <div class="card shadow-lg border-0">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Search Buses</h5>
+          </div>
+
+          <div class="card-body">
+            <form method="get" action="{% url 'bus_search' %}">
+              {{ form.non_field_errors }}
+
+              <div class="mb-3">
+                <label class="form-label">From</label>
+                <input type="text" name="source_city"
+                       class="form-control" value="Pune" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">To</label>
+                <input type="text" name="destination_city"
+                       class="form-control" value="Mumbai" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Journey Date</label>
+                <input type="date" name="journey_date"
+                       class="form-control" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                Search Buses
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %} {% endcomment %}
+{% comment %} {% extends "base.html" %} {% endcomment %}
+{% block title %}Home | Bus Ticket Booking{% endblock %}
+
+{% block content %}
+<style>
+/* Full page background BELOW navbar */
+.full-page-bg {
+    min-height: calc(100vh - 70px); /* adjust if navbar height changes */
+    width: 100%;
+    background: 
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+}
+
+/* White readable text */
+.full-page-bg h1,
+.full-page-bg p,
+.full-page-bg li {
+    color: #fff;
+}
+
+/* Card transparency */
+.search-card {
+    background: rgba(255, 255, 255, 0.95);
+}
+</style>
+
+<!-- FULL WIDTH BACKGROUND -->
+<div class="full-page-bg">
+  <div class="container-fluid px-5">
+    <div class="row align-items-center">
+
+      <!-- LEFT CONTENT -->
+      <div class="col-md-6 mb-4">
+        <h1 class="display-4 fw-bold mb-3">
+          Book your bus tickets easily
+        </h1>
+
+        <p class="lead">
+          Search AC / Non-AC buses between Pune and Mumbai, choose your seat,
+          and confirm booking with a simple dummy payment.
+        </p>
+
+        <ul class="list-unstyled fs-5">
+          <li>✔ Live seat availability</li>
+          <li>✔ Mobile responsive design</li>
+          <li>✔ Booking history for your account</li>
+        </ul>
+      </div>
+
+      <!-- RIGHT SEARCH CARD -->
+      <div class="col-md-4 offset-md-1">
+        <div class="card shadow-lg border-0 search-card">
+          <div class="card-header bg-danger text-dark">
+            <h5 class="mb-0">Search Buses</h5>
+          </div>
+
+          <div class="card-body">
+            <form method="get" action="{% url 'bus_search' %}">
+              <div class="mb-3">
+                <label class="form-label">From</label>
+                <input type="text" name="source_city" class="form-control" value="Pune" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">To</label>
+                <input type="text" name="destination_city" class="form-control" value="Mumbai" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Journey Date</label>
+                <input type="date" name="journey_date" class="form-control" required>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">
+                Search Buses
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

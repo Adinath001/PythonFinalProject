@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+{% comment %} {% extends "base.html" %}
+{% block title %}Seat Selection{% endblock %}
+{% block content %}
+<h2 class="mb-3">Select Seats for {{ trip.bus.name }}</h2>
+<p class="text-muted">Click on available seats to select. Booked seats are shown in red.</p>
+
+<div class="row">
+  <div class="col-md-8 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <span><span class="badge bg-success">Available</span></span>
+          <span><span class="badge bg-danger">Booked</span></span>
+          <span><span class="badge bg-warning text-dark">Selected</span></span>
+        </div>
+        <div class="bus-layout border rounded p-3 bg-white">
+          <div class="row g-2">
+            {% for seat in seat_numbers %}
+              {% if forloop.first %}
+              {% endif %}
+              <div class="col-3 text-center">
+                {% if seat|stringformat:"s" in booked_seats %}
+                  <button type="button" class="btn btn-sm btn-danger w-100 mb-2" disabled>{{ seat }}</button>
+                {% else %}
+                  <button type="button"
+                          class="btn btn-sm btn-success w-100 mb-2 seat-btn"
+                          data-seat="{{ seat }}">{{ seat }}</button>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Selected Seats</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>Bus:</strong> {{ trip.bus.name }} ({{ trip.bus.number }})</p>
+        <p><strong>Route:</strong> {{ trip.bus.route }}</p>
+        <p><strong>Date:</strong> {{ trip.journey_date }}</p>
+        <p><strong>Fare:</strong> ₹{{ trip.bus.ticket_price }} per seat</p>
+        <hr>
+        <p><strong>Seats:</strong> <span id="selected-seats"></span></p>
+        <p><strong>Total:</strong> ₹<span id="total-amount">0</span></p>
+
+        <form id="seatForm" method="get" action="{% url 'booking_summary' trip.id %}">
+          <input type="hidden" name="seats" id="seats-input">
+          <button type="submit" class="btn btn-primary w-100 mt-2" disabled id="continue-btn">
+            Continue
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const seatButtons = document.querySelectorAll(".seat-btn");
+  const selectedSeatsSpan = document.getElementById("selected-seats");
+  const seatsInput = document.getElementById("seats-input");
+  const totalAmountSpan = document.getElementById("total-amount");
+  const continueBtn = document.getElementById("continue-btn");
+  const pricePerSeat = {{ trip.bus.ticket_price|floatformat:0 }};
+
+  let selectedSeats = [];
+
+  seatButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const seat = btn.dataset.seat;
+      if (selectedSeats.includes(seat)) {
+        selectedSeats = selectedSeats.filter(s => s !== seat);
+        btn.classList.remove("btn-warning");
+        btn.classList.add("btn-success");
+      } else {
+        selectedSeats.push(seat);
+        btn.classList.remove("btn-success");
+        btn.classList.add("btn-warning");
+      }
+      updateSelection();
+    });
+  });
+
+  function updateSelection() {
+    selectedSeatsSpan.textContent = selectedSeats.join(", ");
+    seatsInput.value = selectedSeats.join(",");
+    totalAmountSpan.textContent = selectedSeats.length * pricePerSeat;
+    continueBtn.disabled = selectedSeats.length === 0;
+  }
+</script>
+{% endblock %} {% endcomment %}
+
+{% block title %}Seat Selection{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">Select Seats for {{ trip.bus.name }}</h2>
+<p class="text-muted">Click on available seats to select. Booked seats are shown in red.</p>
+
+<div class="row">
+  <!-- LEFT: BUS LAYOUT -->
+  <div class="col-md-8 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between mb-3">
+          <span class="badge bg-success">Available</span>
+          <span class="badge bg-danger">Booked</span>
+          <span class="badge bg-warning text-dark">Selected</span>
+        </div>
+
+        <div class="bus-layout p-3 rounded">
+          <div class="driver text-end mb-2 fw-bold">Driver</div>
+
+          <div class="bus-body">
+            {% for seat in seat_numbers %}
+              
+              {% if forloop.counter0|divisibleby:4 %}
+                <div class="seat-row">
+              {% endif %}
+
+              {% if forloop.counter0|divisibleby:2 and not forloop.counter0|divisibleby:4 %}
+                <div class="aisle"></div>
+              {% endif %}
+
+              {% if seat|stringformat:"s" in booked_seats %}
+                <button type="button" class="seat booked" disabled>
+                  {{ seat }}
+                </button>
+              {% else %}
+                <button type="button"
+                        class="seat available seat-btn"
+                        data-seat="{{ seat }}">
+                  {{ seat }}
+                </button>
+              {% endif %}
+
+              {% if forloop.counter|divisibleby:4 %}
+                </div>
+              {% endif %}
+
+            {% endfor %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: SUMMARY -->
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-warning text-white">
+        <h5 class="mb-0">Selected Seats</h5>
+      </div>
+
+      <div class="card-body">
+        <p><strong>Bus:</strong> {{ trip.bus.name }} ({{ trip.bus.number }})</p>
+        <p><strong>Route:</strong> {{ trip.bus.route }}</p>
+        <p><strong>Date:</strong> {{ trip.journey_date }}</p>
+        <p><strong>Fare:</strong> ₹{{ trip.bus.ticket_price }} per seat</p>
+
+        <hr>
+
+        <p><strong>Seats:</strong> <span id="selected-seats"></span></p>
+        <p><strong>Total:</strong> ₹<span id="total-amount">0</span></p>
+
+        <form method="get" action="{% url 'booking_summary' trip.id %}">
+          <input type="hidden" name="seats" id="seats-input">
+          <button type="submit" class="btn btn-success w-100" id="continue-btn" disabled>
+            Continue
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<style>
+.bus-layout {
+    background: #f8f9fa;
+}
+
+.bus-body {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid #ddd;
+    max-width: 360px;
+    margin: auto;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.seat {
+    width: 45px;
+    height: 45px;
+    margin: 4px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 45px;
+    border: none;
+}
+
+.available {
+    background-color: #198754;
+    color: white;
+}
+
+.booked {
+    background-color: #dc3545;
+    color: white;
+    cursor: not-allowed;
+}
+
+.selected {
+    background-color: #ffc107 !important;
+    color: black;
+}
+
+.aisle {
+    width: 30px;
+}
+</style>
+
+<script>
+const seatButtons = document.querySelectorAll(".seat-btn");
+const selectedSeatsSpan = document.getElementById("selected-seats");
+const seatsInput = document.getElementById("seats-input");
+const totalAmountSpan = document.getElementById("total-amount");
+const continueBtn = document.getElementById("continue-btn");
+const pricePerSeat = {{ trip.bus.ticket_price|floatformat:0 }};
+
+let selectedSeats = [];
+
+seatButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const seat = btn.dataset.seat;
+
+    if (selectedSeats.includes(seat)) {
+      selectedSeats = selectedSeats.filter(s => s !== seat);
+      btn.classList.remove("selected");
+      btn.classList.add("available");
+    } else {
+      selectedSeats.push(seat);
+      btn.classList.remove("available");
+      btn.classList.add("selected");
+    }
+    updateSelection();
+  });
+});
+
+function updateSelection() {
+  selectedSeatsSpan.textContent = selectedSeats.join(", ");
+  seatsInput.value = selectedSeats.join(",");
+  totalAmountSpan.textContent = selectedSeats.length * pricePerSeat;
+  continueBtn.disabled = selectedSeats.length === 0;
+}
+</script>
+{% endblock %}

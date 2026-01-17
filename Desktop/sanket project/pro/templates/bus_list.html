@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% comment %} {% extends "base.html" %}
+{% block title %}Available Buses{% endblock %}
+{% block content %}
+<h2 class="mb-4">Available Buses</h2>
+
+<form class="row g-3 mb-4" method="get" action="{% url 'bus_search' %}">
+  <div class="col-md-4">
+    <label class="form-label">From</label>
+    <input type="text" name="source_city" class="form-control" value="{{ request.GET.source_city }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">To</label>
+    <input type="text" name="destination_city" class="form-control" value="{{ request.GET.destination_city }}">
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Date</label>
+    <input type="date" name="journey_date" class="form-control" value="{{ request.GET.journey_date }}">
+  </div>
+  <div class="col-md-1 d-flex align-items-end">
+    <button class="btn btn-primary w-100">Search</button>
+  </div>
+</form>
+
+{% if trips %}
+<div class="table-responsive shadow-sm">
+  <table class="table table-hover align-middle">
+    <thead class="table-primary">
+      <tr>
+        <th>Bus</th>
+        <th>Type</th>
+        <th>Route</th>
+        <th>Departure</th>
+        <th>Arrival</th>
+        <th>Price</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for trip in trips %}
+      <tr>
+        <td>{{ trip.bus.name }}</td>
+        <td>{{ trip.bus.get_bus_type_display }}</td>
+        <td>{{ trip.bus.route }}</td>
+        <td>{{ trip.departure_time }}</td>
+        <td>{{ trip.arrival_time }}</td>
+        <td>₹{{ trip.bus.ticket_price }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'seat_selection' trip.id %}">
+            Select Seats
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="alert alert-info">No buses found for this search.</div>
+{% endif %}
+{% endblock %} {% endcomment %}
+
+{% block title %}Available Buses{% endblock %}
+
+{% block content %}
+<style>
+/* Full background for this page */
+.buses-bg {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YnVzJTIwdHJhdmVsfGVufDB8fDB8fHww");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 40px 0;
+}
+
+/* White content card */
+.buses-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+/* Improve heading visibility */
+.buses-bg h2 {
+    color: #ffffffff;
+}
+</style>
+
+<div class="buses-bg">
+  <div class="container">
+
+    <h2 class="mb-4">Available Buses</h2>
+
+    <!-- Search Form -->
+    <div class="buses-card mb-4">
+      <form class="row g-3" method="get" action="{% url 'bus_search' %}">
+        <div class="col-md-4">
+          <label class="form-label">From</label>
+          <input type="text" name="source_city" class="form-control"
+                 value="{{ request.GET.source_city }}">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">To</label>
+          <input type="text" name="destination_city" class="form-control"
+                 value="{{ request.GET.destination_city }}">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Date</label>
+          <input type="date" name="journey_date" class="form-control"
+                 value="{{ request.GET.journey_date }}">
+        </div>
+
+        <div class="col-md-1 d-flex align-items-end">
+          <button class="btn btn-success w-100">Search</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results -->
+    {% if trips %}
+      <div class="buses-card shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-primary">
+              <tr>
+                <th>Bus</th>
+                <th>Type</th>
+                <th>Route</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Price</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for trip in trips %}
+              <tr>
+                <td>{{ trip.bus.name }}</td>
+                <td>{{ trip.bus.get_bus_type_display }}</td>
+                <td>{{ trip.bus.route }}</td>
+                <td>{{ trip.departure_time }}</td>
+                <td>{{ trip.arrival_time }}</td>
+                <td>₹{{ trip.bus.ticket_price }}</td>
+                <td>
+                  <a class="btn btn-sm btn-outline-primary"
+                     href="{% url 'seat_selection' trip.id %}">
+                    Select Seats
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% else %}
+      <div class="container">
+        <div class="alert alert-info">
+          No buses found for this search.
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

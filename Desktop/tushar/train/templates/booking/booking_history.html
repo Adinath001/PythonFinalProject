@@ -1,0 +1,42 @@
+{% extends 'base.html' %} {% block content %}
+<h3>Your Bookings</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>PNR</th>
+      <th>Train</th>
+      <th>Date</th>
+      <th>Fare</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.pnr }}</td>
+      <td>{{ b.train }}</td>
+      <td>{{ b.travel_date }}</td>
+      <td>{{ b.total_fare }}</td>
+      <td>{{ b.status }}</td>
+      <td>
+        <a
+          href="{% url 'booking:ticket_pdf' b.id %}"
+          class="btn btn-sm btn-outline-primary"
+          >Ticket</a
+        >
+        <a
+          href="{% url 'booking:cancel_booking' b.id %}"
+          class="btn btn-sm btn-outline-danger"
+          >Cancel</a
+        >
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">No bookings</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,10 @@
+Django>=4.2
+python-dotenv
+django-crispy-forms
+crispy-bootstrap5
+xhtml2pdf
+requests
+razorpay
+reportlab
+Pillow
+html5lib

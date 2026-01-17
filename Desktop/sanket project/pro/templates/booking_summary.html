@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% comment %} {% extends "base.html" %}
+{% block title %}Booking Summary{% endblock %}
+{% block content %}
+<h2 class="mb-3">Booking Summary</h2>
+
+<div class="row">
+  <div class="col-md-7 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Passenger Details</h5>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Passenger Name</label>
+            <input type="text" name="passenger_name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Passenger Age</label>
+            <input type="number" name="passenger_age" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Gender</label>
+            <select name="passenger_gender" class="form-select">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          {{ form.selected_seats }}
+          <button type="submit" class="btn btn-success">Confirm & Proceed to Payment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Trip Details</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>Bus:</strong> {{ trip.bus.name }} ({{ trip.bus.number }})</p>
+        <p><strong>Route:</strong> {{ trip.bus.route }}</p>
+        <p><strong>Date:</strong> {{ trip.journey_date }}</p>
+        <p><strong>Seats:</strong> {{ seat_list|join:", " }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ total_amount }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% endcomment %}
+
+{% block title %}Booking Summary{% endblock %}
+
+{% block content %}
+<style>
+/* FULL PAGE BACKGROUND */
+.booking-bg {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://static.vecteezy.com/system/resources/thumbnails/071/533/789/small/a-white-passenger-bus-traveling-on-a-highway-at-sunset-with-trees-in-the-background-on-a-clear-day-free-photo.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 40px 0;
+}
+
+/* Heading color */
+.booking-bg h2 {
+    color: #fff;
+}
+</style>
+
+<div class="booking-bg">
+  <div class="container">
+
+    <h2 class="mb-3">Booking Summary</h2>
+
+    <div class="row">
+      <!-- LEFT: PASSENGER FORM -->
+      <div class="col-md-7 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Passenger Details</h5>
+          </div>
+
+          <div class="card-body">
+            <form method="post">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <label class="form-label">Passenger Name</label>
+                <input type="text" name="passenger_name" class="form-control" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Passenger Age</label>
+                <input type="number" name="passenger_age" class="form-control" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Gender</label>
+                <select name="passenger_gender" class="form-select">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              {{ form.selected_seats }}
+
+              <button type="submit" class="btn btn-success w-100">
+                Confirm & Proceed to Payment
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: TRIP DETAILS -->
+      <div class="col-md-5">
+        <div class="card shadow-sm">
+          <div class="card-header bg-light">
+            <h5 class="mb-0">Trip Details</h5>
+          </div>
+
+          <div class="card-body">
+            <p><strong>Bus:</strong> {{ trip.bus.name }} ({{ trip.bus.number }})</p>
+            <p><strong>Route:</strong> {{ trip.bus.route }}</p>
+            <p><strong>Date:</strong> {{ trip.journey_date }}</p>
+            <p><strong>Seats:</strong> {{ seat_list|join:", " }}</p>
+            <p><strong>Total Amount:</strong> ₹{{ total_amount }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

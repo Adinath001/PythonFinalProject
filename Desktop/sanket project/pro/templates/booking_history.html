@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">My Bookings</h2>
+
+{% if bookings %}
+<div class="table-responsive shadow-sm">
+  <table class="table table-hover align-middle">
+    <thead class="table-primary">
+      <tr>
+        <th>#</th>
+        <th>Bus</th>
+        <th>Route</th>
+        <th>Date</th>
+        <th>Seats</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Booked On</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ booking.trip.bus.name }}</td>
+        <td>{{ booking.trip.bus.route }}</td>
+        <td>{{ booking.trip.journey_date }}</td>
+        <td>{{ booking.seat_numbers }}</td>
+        <td>₹{{ booking.total_amount }}</td>
+        <td>
+          {% if booking.status == "BOOKED" %}
+            <span class="badge bg-success">Booked</span>
+          {% else %}
+            <span class="badge bg-secondary">Cancelled</span>
+          {% endif %}
+        </td>
+        <td>{{ booking.created_at|date:"d M Y, H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+  You have no bookings yet. <a href="{% url 'home1' %}">Book your first ticket now</a>.
+</div>
+{% endif %}
+{% endblock %}

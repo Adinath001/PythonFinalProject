@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% block content %}
+<div style="
+  background: linear-gradient(135deg, rgba(30,58,138,0.4) 0%, rgba(251,191,36,0.3) 100%),
+              url('{% static "images/bg-search.svg" %}') no-repeat center/cover;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+">
+  <div style="max-width: 700px; margin: 2rem auto">
+  <div
+    class="card"
+    style="
+      border: none;
+      box-shadow: 0 8px 25px rgba(0, 102, 255, 0.15);
+      border-radius: 15px;
+      overflow: hidden;
+    ">
+    <!-- Header -->
+    <div
+      style="
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        color: #fff;
+        padding: 2.5rem 2rem;
+        text-align: center;
+      ">
+      <h2
+        style="
+          margin: 0;
+          font-weight: 700;
+          font-size: 2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 1rem;
+        ">
+        <i class="fas fa-magnifying-glass"></i> Find Your Train
+      </h2>
+      <p style="margin: 0.5rem 0 0 0; opacity: 0.9">
+        Search and book your tickets in seconds
+      </p>
+    </div>
+
+    <!-- Form Body -->
+    <div style="padding: 2.5rem">
+      <form method="get" action="{% url 'booking:results' %}">
+        {{ form|crispy }}
+        <button
+          type="submit"
+          class="btn btn-primary"
+          style="
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1.5rem;
+          ">
+          <i class="fas fa-search"></i> Search Trains
+        </button>
+      </form>
+
+      <!-- Info Box -->
+      <div
+        style="
+          margin-top: 2rem;
+          padding: 1.5rem;
+          background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+          border-left: 4px solid var(--primary-color);
+          border-radius: 8px;
+        ">
+        <p style="margin: 0; color: #1e3a8a; font-size: 0.95rem">
+          <i class="fas fa-lightbulb"></i> <strong>Pro Tip:</strong> Book in
+          advance to get the best prices and seat availability. Flexible
+          cancellation available on most bookings.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div style="margin-top: 3rem">
+    <h4
+      style="
+        text-align: center;
+        color: #fff;
+        margin-bottom: 2rem;
+        font-weight: 700;
+      ">
+      Why Book With Us?
+    </h4>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <i class="fas fa-ticket-alt"></i>
+          <h6 style="margin: 1rem 0 0.5rem 0">Instant Booking</h6>
+          <p style="font-size: 0.9rem; color: #666; margin: 0">
+            Get your PNR instantly after confirmation
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <i class="fas fa-lock"></i>
+          <h6 style="margin: 1rem 0 0.5rem 0">Secure Payment</h6>
+          <p style="font-size: 0.9rem; color: #666; margin: 0">
+            SSL encrypted transactions with Razorpay
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <i class="fas fa-file-pdf"></i>
+          <h6 style="margin: 1rem 0 0.5rem 0">Digital Tickets</h6>
+          <p style="font-size: 0.9rem; color: #666; margin: 0">
+            Download and carry your e-tickets
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}

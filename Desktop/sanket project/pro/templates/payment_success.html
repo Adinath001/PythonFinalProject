@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Payment Successful{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-lg border-0">
+      <div class="card-body text-center py-5">
+        <div class="mb-3">
+          <span class="display-3 text-success">✓</span>
+        </div>
+        <h2 class="mb-3">Payment Successful!</h2>
+        <p class="lead">
+          Your booking has been confirmed. Thank you for choosing our bus service.
+        </p>
+        <hr class="my-4">
+        <p>
+          <strong>Booking ID:</strong> {{ booking.id }}<br>
+          <strong>Bus:</strong> {{ booking.trip.bus.name }} ({{ booking.trip.bus.number }})<br>
+          <strong>Route:</strong> {{ booking.trip.bus.route }}<br>
+          <strong>Date:</strong> {{ booking.trip.journey_date }}<br>
+          <strong>Seats:</strong> {{ booking.seat_numbers }}<br>
+          <strong>Amount Paid:</strong> ₹{{ booking.total_amount }}
+        </p>
+        <div class="mt-4">
+          <a href="{% url 'booking_history' %}" class="btn btn-outline-primary me-2">View My Bookings</a>
+          <a href="{% url 'home1' %}" class="btn btn-primary">Book Another Ticket</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
